@@ -51,3 +51,28 @@ Executing a Flutter app involves tooling checks (`flutter doctor`), dependency r
 - Keep folder and project naming consistent across activities and repositories.
 - Test builds early and often on a real emulator or physical device rather than relying only on code inspection.
 - Commit clean, descriptive updates to GitHub after completing each lab milestone.
+
+---
+
+## Lab Activity 1A: File Structuring | Design Pattern
+
+### Project File Structure & Design Pattern Applied
+For this activity, I refactored `saverola_mobprog` from a single-file entry point into a layered, separation-of-concerns structure inside `lib/`:
+- **`lib/models/lab_task.dart` (Model Layer):** Defines the `LabTask` data class (`id`, `title`, `patternLayer`, `isCompleted`) and immutable `copyWith` updates.
+- **`lib/services/lab_task_service.dart` (Service Layer):** Encapsulates initial task data and state-toggling logic outside the UI widgets.
+- **`lib/widgets/lab_task_tile.dart` (Widget Layer):** Provides a reusable `CheckboxListTile` card component for rendering individual tasks.
+- **`lib/screens/home_screen.dart` (Screen/View Layer):** Manages screen state and connects `LabTaskService` with `LabTaskTile` widgets.
+- **`lib/main.dart` (Entry Point):** Initializes `MaterialApp` cleanly and sets `HomeScreen` as the root screen.
+
+### Challenges, Errors Encountered, and Troubleshooting
+- **Duplicate Class Declaration:** When setting up `lib/models/lab_task.dart`, an accidental duplicate `LabTask` class definition caused a compilation error (`'LabTask' is already declared in this scope`) and a type mismatch in `lab_task_service.dart`. Removing the duplicate class resolved the scope conflict.
+- **Unmatched Curly Brace:** During cleanup of `lab_task.dart`, a missing closing brace (`Can't find '}' to match '{'`) prevented compilation. Reviewing and restoring the closing class brace fixed the syntax error, and `flutter run -d chrome` compiled and launched cleanly on `localhost`.
+
+### Key Learnings
+- Separating models, services, reusable widgets, and screens keeps `main.dart` lightweight and makes each file easier to read, test, and debug.
+- Fixing model-layer syntax or type errors first automatically resolves cascading type errors in dependent service and screen files.
+
+### Best Practices for Future Mobile Development
+- Organize features into clear folders (`models/`, `services/`, `widgets/`, `screens/`) before scaling up UI complexity.
+- Keep business and data-manipulation logic inside service classes rather than embedding it directly inside widget `build()` methods.
+- Verify changes with `flutter run` and commit each completed lab milestone with descriptive messages on GitHub.
