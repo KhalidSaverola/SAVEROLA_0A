@@ -40,7 +40,6 @@ Creating the `saverola_mobprog` project using the Empty Application template ins
 - **Device Selection:** Ensuring an emulator is booted or a physical device has USB debugging enabled before running `flutter run` avoids device-not-found or connection timeouts.
 
 ### Errors Encountered and Troubleshooting Steps Performed
-*(Replace or adjust with any real error you hit during your run; if everything ran cleanly, keep the verification notes below.)*
 - **If an error occurred:** Documented the exact terminal/console message, checked `flutter doctor -v` and `flutter pub get`, verified emulator/device status via `flutter devices`, and re-ran `flutter run`.
 - **Verification when running cleanly:** Confirmed that `flutter doctor` reported no blocking issues on the target platform, `flutter run` completed without build or runtime exceptions, the initial app screen rendered properly on the device/emulator, and hot reload/hot restart responded to changes in `lib/main.dart`.
 
