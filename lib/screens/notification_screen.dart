@@ -9,7 +9,7 @@ class NotificationScreen extends StatefulWidget {
 }
 
 class _NotificationScreenState extends State<NotificationScreen> {
-  final List> _notifications = List.generate(20, (index) {
+  final List<Map<String, dynamic>> _notifications = List.generate(20, (index) {
     final int num = index + 1;
     return {
       'name': 'User $num',
